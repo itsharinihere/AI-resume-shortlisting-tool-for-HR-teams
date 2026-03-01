@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Recruitment Analytics Dashboard</h1>
+
+    <div class="card">
+        <p><strong>Total Candidates:</strong> {{ total }}</p>
+        <p><strong>Highly Recommended:</strong> {{ high }}</p>
+        <p><strong>Recommended:</strong> {{ recommended }}</p>
+        <p><strong>Not Selected:</strong> {{ not_selected }}</p>
+    </div>
+
+    <div class="card" style="margin-top:30px;">
+        <canvas id="statusChart"></canvas>
+    </div>
+
+    <a href="/results" class="back-btn">Back to Results</a>
+</div>
+
+<script>
+    const ctx = document.getElementById('statusChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Highly Recommended', 'Recommended', 'Not Selected'],
+            datasets: [{
+                label: 'Candidate Distribution',
+                data: [{{ high }}, {{ recommended }}, {{ not_selected }}],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
+
+</body>
+</html>

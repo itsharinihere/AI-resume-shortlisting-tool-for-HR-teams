@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Screening Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+
+</head>
+<body>
+    <div class="dashboard-cards">
+
+    <div class="card total">
+        <h3>Total Candidates</h3>
+        <p>{{ total_count }}</p>
+    </div>
+
+    <div class="card high">
+        <h3>Highly Recommended</h3>
+        <p>{{ high_count }}</p>
+    </div>
+
+    <div class="card recommended">
+        <h3>Recommended</h3>
+        <p>{{ rec_count }}</p>
+    </div>
+
+    <div class="card rejected">
+        <h3>Not Selected</h3>
+        <p>{{ not_count }}</p>
+    </div>
+
+</div>
+
+    <form method="GET" action="/results" class="search-filter">
+
+    <input type="text" name="search"
+           placeholder="Search by Name"
+           value="{{ search_query }}">
+
+    <select name="status">
+        <option value="">All Status</option>
+        <option value="Highly Recommended">Highly Recommended</option>
+        <option value="Recommended">Recommended</option>
+        <option value="Not Selected">Not Selected</option>
+    </select>
+
+    <button type="submit">Filter</button>
+</form>
+
+
+<div class="container">
+    <h1>Candidate Ranking Dashboard</h1>
+    <h2 style="color:white;">⭐ Top 5 Candidates</h2>
+
+<div class="top5-container">
+    {% for candidate in top5 %}
+    <div class="top-card">
+        <h3>{{ candidate[0] }}</h3>
+        <p><strong>Email:</strong> {{ candidate[1] }}</p>
+        <p><strong>Score:</strong> {{ candidate[2] }}</p>
+        <p><strong>Match:</strong> {{ candidate[4] }}%</p>
+        <p class="status">{{ candidate[3] }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+
+    <table>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Score</th>
+        <th>Status</th>
+        <th>Match %</th>
+    </tr>
+
+    {% for candidate in candidates %}
+    <tr>
+        <td>{{ candidate[0] }}</td>
+        <td>{{ candidate[1] }}</td>
+        <td>{{ candidate[2] }}</td>
+        <td class="{{ candidate[3].replace(' ', '-') }}">
+            {{ candidate[3] }}
+        </td>
+        <td>{{ candidate[4] }}%</td>
+    </tr>
+    {% endfor %}
+</table>
+
+    <a href="/" class="back-btn">Upload Another Resume</a>
+</div>
+<a href="/logout" class="back-btn" style="float:right;">Logout</a>
+<a href="/analytics" class="back-btn" style="margin-right:10px;">View Analytics</a>
+<a href="/generate_dummy" class="back-btn">Generate 60 Dummy Candidates</a>
+
+
+</body>
+</html>

@@ -1,0 +1,222 @@
+/* ===== GLOBAL STYLING ===== */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1f4037, #99f2c8);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+h1, h2 {
+    color: white;
+    margin-bottom: 30px;
+}
+
+/* ===== MAIN CARD (FORMS) ===== */
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ===== FORM STYLING ===== */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+label {
+    text-align: left;
+    font-weight: 600;
+}
+
+input, select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+button {
+    background: #0f2027;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #203a43;
+}
+
+/* ===== SEARCH FILTER ===== */
+
+.search-filter {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.search-filter input,
+.search-filter select {
+    margin: 5px;
+}
+
+/* ===== DASHBOARD ANALYTICS CARDS ===== */
+
+.dashboard-cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.dashboard-card {
+    width: 230px;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    color: white;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.25);
+    transition: 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.dashboard-card p {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Card Colors */
+
+.total {
+    background: linear-gradient(135deg, #4e73df, #224abe);
+}
+
+.high {
+    background: linear-gradient(135deg, #1cc88a, #13855c);
+}
+
+.recommended {
+    background: linear-gradient(135deg, #f6c23e, #dda20a);
+}
+
+.rejected {
+    background: linear-gradient(135deg, #e74a3b, #be2617);
+}
+
+/* ===== TOP 5 SECTION ===== */
+
+.top5-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.top-card {
+    background: linear-gradient(135deg, #f6d365, #fda085);
+    padding: 20px;
+    border-radius: 15px;
+    width: 260px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.top-card h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.top-card p {
+    margin: 8px 0;
+}
+
+.top-card .status {
+    font-weight: bold;
+}
+
+/* ===== TABLE ===== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+}
+
+th {
+    background: #0f2027;
+    color: white;
+    padding: 15px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* ===== STATUS COLORS ===== */
+
+.Highly-Recommended {
+    color: #13855c;
+    font-weight: bold;
+}
+
+.Recommended {
+    color: #dda20a;
+    font-weight: bold;
+}
+
+.Not-Selected {
+    color: #be2617;
+    font-weight: bold;
+}
+
+/* ===== BACK BUTTON ===== */
+
+.back-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 25px;
+    background: #0f2027;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #203a43;
+}
